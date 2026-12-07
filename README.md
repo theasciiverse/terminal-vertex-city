@@ -1,5 +1,29 @@
 # terminal-vertex-city
 
-A terminal port of [Vertex City](https://github.com/tweakyourpc/vertex-city) by
-tweakyourpc, the successor to ASCII City 2. Not started: it builds on
-terminal-ascii-city once that port is done.
+Walk or fly a real city from OpenStreetMap in your terminal. The map's
+buildings stand in a generated city that carries on past the edge of the
+survey, under the real sun for that place and hour, with traffic that keeps
+its lanes and stops at the lights. Four ways to see it: a lit cityscape in
+block characters, a glowing wireframe, ASCII art, and chunky graded pixels.
+
+```
+terminal-vertex-city                  # Midtown South Manhattan
+terminal-vertex-city tokyo -v wire    # manhattan, tokyo, london, paris, demo
+terminal-vertex-city 59.33,18.06      # anywhere, by latitude and longitude
+terminal-vertex-city procedural       # an endless invented city
+```
+
+`v` changes the view, `n` the block characters, `p` the wireframe colours,
+`f` flies, `m` opens the map, `h` shows every key.
+
+## Credits
+
+A terminal port of [Vertex City](https://github.com/tweakyourpc/vertex-city)
+by Christopher Davis (tweakyourpc), MIT. The wireframe colour schemes, the
+generated substrate round the survey and the traffic signal timing follow it.
+Map data © OpenStreetMap contributors, ODbL, fetched through the Overpass API.
+The ASCII glyph shapes are measured from DejaVu Sans Mono.
+
+## Licence
+
+MIT.
