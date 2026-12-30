@@ -139,7 +139,21 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          # What players read about this version in av and on the site: a line
+          # or two in asciiverse/news/<tag>.md, on the tag or the default branch.
+          # None there, no release: write it, push it and run this job again.
+          if ! gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            news="asciiverse/news/$TAG.md"
+            api="repos/$GITHUB_REPOSITORY/contents/${news//+/%2B}"
+            raw="Accept: application/vnd.github.raw+json"
+            gh api -H "$raw" "$api?ref=${TAG//+/%2B}" > news.md 2>/dev/null \
+              || gh api -H "$raw" "$api" > news.md 2>/dev/null || : > news.md
+            if ! grep -q '[^[:space:]]' news.md; then
+              echo "::error::No news for players yet: write $news"
+              exit 1
+            fi
+          fi
           gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 \
             || gh release create "$TAG" -R "$GITHUB_REPOSITORY" --title "Vertex City $TAG" \
-                 --notes "Christopher Davis's Vertex City (github.com/tweakyourpc/vertex-city) ported from the browser to the terminal for the Asciiverse catalog: one binary for Linux, macOS and Windows. MIT. Changes: see PATCHES.md."
+                 --notes-file news.md
           gh release upload "$TAG" dist/* -R "$GITHUB_REPOSITORY" --clobber
